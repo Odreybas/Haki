@@ -1,0 +1,1856 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #183042;
+  background: #f4f7fa;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.haki-app-shell {
+  display: grid;
+  grid-template-columns: 226px minmax(0, 1fr);
+  min-height: 100vh;
+  background: #f5f7f8;
+}
+
+.haki-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 22px 14px 14px;
+  background: #142d3a;
+  color: #e8f0f3;
+}
+
+.haki-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.haki-brand-mark {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  place-items: center;
+  border-radius: 11px;
+  background: #1b817b;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.haki-brand strong,
+.haki-brand small,
+.haki-user-label strong,
+.haki-user-label small {
+  display: block;
+}
+
+.haki-brand strong {
+  font-size: 16px;
+  letter-spacing: 0.12em;
+}
+
+.haki-brand small {
+  margin-top: 2px;
+  color: #9eb4bd;
+  font-size: 10px;
+}
+
+.haki-nav-label,
+.haki-eyebrow {
+  color: #8398a1;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.haki-nav-label {
+  margin: 36px 10px 10px;
+  color: #8199a3;
+}
+
+.haki-nav {
+  display: grid;
+  gap: 4px;
+}
+
+.haki-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 11px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #c1d0d5;
+  text-align: left;
+  font-size: 12px;
+}
+
+.haki-nav-item > span {
+  width: 17px;
+  color: #90aab3;
+  text-align: center;
+  font-size: 15px;
+}
+
+.haki-nav-item:hover,
+.haki-nav-item.active {
+  background: #234552;
+  color: #fff;
+}
+
+.haki-nav-item.active > span {
+  color: #70d2c2;
+}
+
+.haki-nav-item small {
+  margin-left: auto;
+  color: #91a8b1;
+}
+
+.haki-sidebar-foot {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  padding: 14px 3px 4px;
+  border-top: 1px solid #2b4651;
+}
+
+.haki-avatar {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #d7e8e4;
+  color: #1d5b59;
+  font-weight: 700;
+}
+
+.haki-user-label {
+  min-width: 0;
+  flex: 1;
+}
+
+.haki-user-label strong {
+  overflow: hidden;
+  color: #eff5f6;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haki-user-label small {
+  margin-top: 3px;
+  color: #a4b7bd;
+  font-size: 10px;
+  text-transform: capitalize;
+}
+
+.haki-icon-button {
+  border: 0;
+  background: transparent;
+  color: #adbec4;
+  font-size: 18px;
+}
+
+.haki-main {
+  min-width: 0;
+}
+
+.haki-topbar {
+  display: flex;
+  min-height: 57px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  border-bottom: 1px solid #e3e9eb;
+  background: #fff;
+  color: #263d49;
+  font-size: 12px;
+}
+
+.haki-crumb {
+  color: #168076;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.haki-crumb-sep {
+  margin: 0 10px;
+  color: #a4b1b5;
+}
+
+.haki-current-case {
+  color: #708189;
+}
+
+.haki-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.haki-role-chip,
+.haki-status-pill {
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: #edf4f2;
+  color: #26726b;
+  font-size: 10px;
+  text-transform: capitalize;
+}
+
+.haki-text-button,
+.haki-link-button {
+  padding: 6px;
+  border: 0;
+  background: transparent;
+  color: #35716e;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.haki-case-layout {
+  display: grid;
+  height: calc(100vh - 57px);
+  min-height: 600px;
+  grid-template-columns: 278px minmax(0, 1fr);
+}
+
+.haki-case-list {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  border-right: 1px solid #e2e8e9;
+  background: #fbfcfc;
+}
+
+.haki-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 16px 13px;
+}
+
+.haki-list-heading h1 {
+  margin: 4px 0 0;
+  color: #203944;
+  font-size: 20px;
+}
+
+.haki-search {
+  display: flex;
+  height: 35px;
+  align-items: center;
+  gap: 7px;
+  margin: 0 14px 10px;
+  padding: 0 9px;
+  border: 1px solid #dfe7e8;
+  border-radius: 6px;
+  background: #fff;
+  color: #829398;
+}
+
+.haki-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  color: #263d49;
+  font-size: 11px;
+}
+
+.haki-filter-row {
+  display: flex;
+  gap: 4px;
+  padding: 0 14px 10px;
+}
+
+.haki-filter-row button {
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #73848a;
+  font-size: 10px;
+}
+
+.haki-filter-row button.selected {
+  background: #e9f1ef;
+  color: #21756e;
+  font-weight: 700;
+}
+
+.haki-case-cards {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 9px 14px;
+}
+
+.haki-case-card {
+  display: block;
+  width: 100%;
+  margin: 4px 0;
+  padding: 11px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #29414c;
+  text-align: left;
+}
+
+.haki-case-card:hover {
+  background: #f1f6f5;
+}
+
+.haki-case-card.selected {
+  border-color: #b9d8d1;
+  background: #edf5f2;
+}
+
+.haki-case-card-top,
+.haki-case-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.haki-case-card-top {
+  color: #337d76;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+}
+
+.haki-case-card > strong {
+  display: block;
+  margin-top: 7px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.haki-case-card > small {
+  display: block;
+  margin-top: 5px;
+  color: #7c8b90;
+  font-size: 10px;
+}
+
+.haki-case-card-foot {
+  gap: 5px;
+  margin-top: 10px;
+  color: #8a969b;
+  font-size: 9px;
+  text-transform: capitalize;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #db9a4c;
+}
+
+.status-dot.closed {
+  background: #57a48b;
+}
+
+.haki-workspace {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.haki-workspace-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 19px 24px 15px;
+  border-bottom: 1px solid #e8eded;
+  background: #fff;
+}
+
+.haki-case-ref {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #408078;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.haki-status-pill {
+  background: #f1f3ed;
+  color: #687344;
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.haki-workspace-heading h2 {
+  margin: 7px 0 4px;
+  color: #243d48;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.haki-workspace-heading p {
+  margin: 0;
+  color: #7b8b91;
+  font-size: 10px;
+}
+
+.haki-workspace-heading p span {
+  margin: 0 6px;
+}
+
+.haki-case-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.haki-primary-button,
+.haki-secondary-button,
+.haki-danger-button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.haki-primary-button {
+  background: #177d74;
+  color: #fff;
+}
+
+.haki-primary-button:hover {
+  background: #116c65;
+}
+
+.haki-secondary-button {
+  border-color: #d9e2e3;
+  background: #fff;
+  color: #38525d;
+}
+
+.haki-danger-button {
+  min-height: 28px;
+  background: transparent;
+  color: #a44f4f;
+  font-size: 10px;
+}
+
+.haki-primary-button.compact,
+.haki-secondary-button.compact {
+  min-height: 29px;
+  padding: 0 9px;
+  font-size: 10px;
+}
+
+.haki-primary-button.full,
+.haki-secondary-button.full {
+  width: 100%;
+}
+
+.haki-tabbar {
+  display: flex;
+  gap: 19px;
+  padding: 0 24px;
+  border-bottom: 1px solid #e2e8e9;
+  background: #fff;
+}
+
+.haki-tabbar button {
+  position: relative;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  color: #78878d;
+  font-size: 11px;
+}
+
+.haki-tabbar button.active {
+  color: #1d736c;
+  font-weight: 750;
+}
+
+.haki-tabbar button.active::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: #218379;
+  content: "";
+}
+
+.haki-workspace-content {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 286px;
+  overflow: hidden;
+}
+
+.haki-workspace-content.assistant-focus {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.haki-case-content {
+  min-width: 0;
+  overflow-y: auto;
+  padding: 18px;
+}
+
+.haki-panel {
+  margin-bottom: 14px;
+  padding: 16px;
+  border: 1px solid #e4e9e9;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.haki-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.haki-panel-heading h3,
+.haki-panel h3 {
+  margin: 0;
+  color: #2a424c;
+  font-size: 13px;
+}
+
+.haki-muted {
+  color: #839197;
+  font-size: 10px;
+  text-transform: capitalize;
+}
+
+.haki-narrative {
+  margin: 0;
+  color: #54676f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.haki-fact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #edf0f0;
+}
+
+.haki-fact-grid small,
+.haki-fact-grid strong {
+  display: block;
+}
+
+.haki-fact-grid small {
+  margin-bottom: 5px;
+  color: #879499;
+  font-size: 9px;
+}
+
+.haki-fact-grid strong {
+  color: #38515b;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.haki-party-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.haki-party-icon {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border-radius: 8px;
+  background: #eaf3f1;
+  color: #277970;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.haki-party-icon.advocate {
+  background: #f2efe8;
+  color: #917743;
+}
+
+.haki-party-row strong,
+.haki-party-row small {
+  display: block;
+}
+
+.haki-party-row strong {
+  color: #39505a;
+  font-size: 11px;
+}
+
+.haki-party-row small {
+  margin-top: 3px;
+  color: #849196;
+  font-size: 9px;
+}
+
+.haki-officer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.haki-assignment-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.haki-assignment-form label {
+  display: grid;
+  gap: 5px;
+  color: #64757b;
+  font-size: 10px;
+}
+
+.haki-assignment-list {
+  border-top: 1px solid #edf0f0;
+}
+
+.haki-assignment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #edf0f0;
+}
+
+.haki-assignment-row strong,
+.haki-assignment-row small {
+  display: block;
+}
+
+.haki-assignment-row strong {
+  color: #3a515a;
+  font-size: 11px;
+}
+
+.haki-assignment-row small {
+  margin-top: 3px;
+  color: #859297;
+  font-size: 9px;
+}
+
+.haki-end-assignment {
+  display: flex;
+  flex: 0 1 270px;
+  gap: 6px;
+}
+
+.haki-input {
+  min-height: 34px;
+  padding: 7px 9px;
+  border: 1px solid #dce5e5;
+  border-radius: 5px;
+  background: #fff;
+  color: #3a5059;
+  font-size: 11px;
+}
+
+.haki-document-list {
+  margin: 0 -3px;
+}
+
+.haki-document-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 3px;
+  border-bottom: 1px solid #edf0f0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.haki-file-icon {
+  display: grid;
+  width: 33px;
+  height: 35px;
+  place-items: center;
+  border-radius: 5px;
+  background: #eef4f3;
+  color: #3f827a;
+}
+
+.haki-document-name {
+  min-width: 0;
+  flex: 1;
+}
+
+.haki-document-name strong,
+.haki-document-name small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haki-document-name strong {
+  color: #38505a;
+  font-size: 11px;
+}
+
+.haki-document-name small,
+.haki-document-row > small {
+  margin-top: 4px;
+  color: #889499;
+  font-size: 9px;
+}
+
+.haki-upload-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid #e9eeee;
+  font-size: 10px;
+}
+
+.haki-upload-form .haki-input {
+  max-width: 190px;
+}
+
+.haki-upload-form input[type="file"] {
+  min-width: 170px;
+  max-width: 230px;
+  color: #64757b;
+  font-size: 10px;
+}
+
+.haki-account-admin {
+  display: grid;
+  gap: 14px;
+  margin-top: 15px;
+}
+
+.haki-invitation-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 11px;
+}
+
+.haki-invitation-form label,
+.haki-invitation-link label {
+  display: grid;
+  gap: 5px;
+  color: #64757b;
+  font-size: 10px;
+}
+
+.haki-invitation-link {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.haki-invitation-link label {
+  min-width: 0;
+  flex: 1;
+}
+
+.haki-admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.haki-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #50636a;
+  font-size: 10px;
+}
+
+.haki-admin-table th,
+.haki-admin-table td {
+  padding: 9px 8px;
+  border-bottom: 1px solid #edf0f0;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.haki-admin-table th {
+  color: #879398;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.haki-admin-table .haki-input {
+  min-width: 145px;
+}
+
+.haki-admin-flag {
+  display: block;
+  margin-top: 3px;
+  color: #8c7443;
+  font-size: 8px;
+}
+
+.haki-account-status {
+  display: inline-block;
+  padding: 4px 7px;
+  border-radius: 12px;
+  text-transform: capitalize;
+}
+
+.haki-account-status.active {
+  background: #e6f4ef;
+  color: #267c65;
+}
+
+.haki-account-status.inactive {
+  background: #f5e9e7;
+  color: #9c5549;
+}
+
+.haki-admin-notice {
+  padding: 10px 12px;
+  border: 1px solid #bfdfd4;
+  border-radius: 7px;
+  background: #edf7f3;
+  color: #276f5c;
+  font-size: 11px;
+}
+
+.haki-invitation-accept {
+  width: min(460px, calc(100% - 30px));
+  margin: 8vh auto;
+}
+
+.haki-timeline {
+  margin: 16px 0 0 5px;
+  padding: 0;
+  list-style: none;
+}
+
+.haki-timeline li {
+  position: relative;
+  display: flex;
+  gap: 13px;
+  min-height: 69px;
+}
+
+.haki-timeline li::before {
+  position: absolute;
+  top: 10px;
+  bottom: 0;
+  left: 4px;
+  width: 1px;
+  background: #dce7e4;
+  content: "";
+}
+
+.haki-timeline li:last-child::before {
+  display: none;
+}
+
+.haki-timeline li > i {
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  margin-top: 4px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #308c80;
+  box-shadow: 0 0 0 1px #8fc1b6;
+}
+
+.haki-timeline strong,
+.haki-timeline p,
+.haki-timeline small {
+  display: block;
+  margin: 0 0 4px;
+}
+
+.haki-timeline strong {
+  color: #3b5059;
+  font-size: 11px;
+}
+
+.haki-timeline p,
+.haki-timeline small {
+  color: #859197;
+  font-size: 10px;
+}
+
+.haki-task-row {
+  display: grid;
+  grid-template-columns: 17px minmax(0, 1fr) minmax(80px, auto);
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf0f0;
+}
+
+.haki-task-row strong,
+.haki-task-row small {
+  display: block;
+}
+
+.haki-task-row strong {
+  color: #3a515a;
+  font-size: 11px;
+}
+
+.haki-task-row small {
+  margin-top: 3px;
+  color: #859297;
+  font-size: 9px;
+}
+
+.haki-task-check {
+  display: grid;
+  width: 15px;
+  height: 15px;
+  place-items: center;
+  border: 1px solid #bdcecc;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 10px;
+}
+
+.haki-task-check.done {
+  border-color: #3f9984;
+  background: #3f9984;
+}
+
+.haki-assistant-rail {
+  min-width: 0;
+  overflow-y: auto;
+  padding: 15px 13px;
+  border-left: 1px solid #e6ebeb;
+  background: #fbfcfc;
+}
+
+.haki-assistant-rail-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.haki-ai-orb {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 10px;
+  background: #e6f3ef;
+  color: #218379;
+}
+
+.haki-assistant-rail-title > div:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+
+.haki-assistant-rail-title strong,
+.haki-assistant-rail-title small {
+  display: block;
+}
+
+.haki-assistant-rail-title strong {
+  color: #35505a;
+  font-size: 11px;
+}
+
+.haki-assistant-rail-title small {
+  margin-top: 3px;
+  color: #879398;
+  font-size: 9px;
+}
+
+.haki-assistant-rail-title > button {
+  border: 0;
+  background: transparent;
+  color: #58716f;
+}
+
+.haki-assistant-rail > p,
+.haki-assistant-intro {
+  color: #77868c;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.haki-quick-prompts {
+  display: grid;
+  gap: 7px;
+  margin: 14px 0;
+}
+
+.haki-quick-prompts button {
+  padding: 9px;
+  border: 1px solid #e2e9e8;
+  border-radius: 6px;
+  background: #fff;
+  color: #4a636a;
+  text-align: left;
+  font-size: 10px;
+}
+
+.haki-quick-prompts button:hover {
+  border-color: #afd0c8;
+  background: #f4f9f7;
+}
+
+.haki-assistant-panel {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  margin-bottom: 0;
+}
+
+.haki-ai-badge {
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: #eaf3f1;
+  color: #28796f;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.haki-assistant-intro {
+  margin: -4px 0 12px;
+}
+
+.haki-chat-messages {
+  display: flex;
+  min-height: 180px;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding: 4px 2px 12px;
+}
+
+.haki-prompt-suggestions {
+  display: grid;
+  align-content: center;
+  gap: 9px;
+  max-width: 580px;
+  margin: auto;
+  padding: 25px 0;
+}
+
+.haki-prompt-suggestions > p {
+  color: #65777e;
+  font-size: 12px;
+}
+
+.haki-prompt-suggestions button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 11px 12px;
+  border: 1px solid #e1e9e8;
+  border-radius: 7px;
+  background: #fbfdfc;
+  color: #50666e;
+  text-align: left;
+  font-size: 11px;
+}
+
+.haki-prompt-suggestions button span {
+  color: #278178;
+}
+
+.haki-chat-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.haki-message-avatar {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 8px;
+  background: #e9f3f0;
+  color: #29796f;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.haki-chat-message.user .haki-message-avatar {
+  background: #eaf0f5;
+  color: #4d6980;
+}
+
+.haki-message-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.haki-message-body > small {
+  display: block;
+  color: #8b969a;
+  font-size: 9px;
+}
+
+.haki-message-body > p {
+  margin: 6px 0;
+  color: #455c65;
+  font-size: 11px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.haki-citations {
+  padding: 7px 8px;
+  border-left: 2px solid #6aab9e;
+  background: #f3f7f6;
+  color: #698078;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.haki-proposal {
+  margin: 2px 0 2px 34px;
+  padding: 12px;
+  border: 1px solid #d9e8e3;
+  border-radius: 7px;
+  background: #f9fcfb;
+}
+
+.haki-proposal-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #548078;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+}
+
+.haki-proposal-heading strong {
+  color: #72817d;
+  text-transform: capitalize;
+}
+
+.haki-proposal h4 {
+  margin: 8px 0 5px;
+  color: #38534f;
+  font-size: 11px;
+}
+
+.haki-proposal p,
+.haki-proposal li,
+.haki-proposal > small {
+  color: #71817e;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.haki-proposal ul {
+  padding-left: 17px;
+}
+
+.haki-proposal-actions {
+  display: flex;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.haki-edit-proposal {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.haki-edit-proposal textarea {
+  min-height: 70px;
+}
+
+.haki-edit-proposal p {
+  margin: 0;
+  color: #886b38;
+  font-size: 9px;
+}
+
+.haki-edit-proposal > div {
+  display: flex;
+  gap: 6px;
+}
+
+.haki-chat-form {
+  padding: 10px;
+  border: 1px solid #dce6e4;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.haki-chat-form textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  border: 0;
+  outline: 0;
+  color: #405861;
+  font-size: 11px;
+}
+
+.haki-chat-form > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 7px;
+  padding-top: 8px;
+  border-top: 1px solid #edf0ef;
+}
+
+.haki-chat-form small {
+  color: #8a9698;
+  font-size: 8px;
+}
+
+.haki-ai-disclaimer {
+  margin-top: 8px;
+  color: #8c9899;
+  text-align: center;
+  font-size: 9px;
+}
+
+.haki-empty,
+.haki-empty-workspace p {
+  color: #869397;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.haki-empty-workspace {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 35px;
+  text-align: center;
+}
+
+.haki-empty-workspace h2 {
+  margin: 13px 0 2px;
+  color: #38515b;
+  font-size: 17px;
+}
+
+.haki-empty-icon {
+  display: grid;
+  width: 55px;
+  height: 55px;
+  place-items: center;
+  border-radius: 15px;
+  background: #eaf2ef;
+  color: #43887d;
+  font-size: 22px;
+}
+
+.haki-toast-error {
+  position: absolute;
+  right: 20px;
+  bottom: 15px;
+  display: flex;
+  max-width: min(440px, calc(100% - 40px));
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  border: 1px solid #edcaca;
+  border-radius: 7px;
+  background: #fff8f7;
+  color: #934e49;
+  font-size: 11px;
+  box-shadow: 0 5px 20px #1f394514;
+}
+
+.haki-toast-error button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+}
+
+.haki-section-view {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 34px 28px;
+}
+
+.haki-section-heading h1 {
+  margin: 5px 0 20px;
+  color: #2a424c;
+  font-size: 25px;
+}
+
+.haki-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.haki-dashboard-grid .haki-panel h2 {
+  margin: 9px 0;
+  color: #29434d;
+  font-size: 24px;
+}
+
+.haki-dashboard-grid .haki-panel p {
+  color: #819095;
+  font-size: 11px;
+}
+
+.haki-new-complaint form {
+  display: grid;
+  gap: 9px;
+}
+
+.haki-new-complaint textarea {
+  min-height: 100px;
+}
+
+.haki-table-head,
+.haki-table-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 10px;
+  padding: 10px 4px;
+  border-bottom: 1px solid #edf0f0;
+  color: #73838a;
+  font-size: 10px;
+}
+
+.haki-table-head {
+  color: #819096;
+  font-size: 9px;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.haki-table-row strong {
+  color: #405962;
+  font-size: 10px;
+}
+
+.haki-activity-row {
+  display: flex;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf0f0;
+}
+
+.haki-activity-row > i {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: #419789;
+}
+
+.haki-activity-row strong,
+.haki-activity-row small {
+  display: block;
+}
+
+.haki-activity-row strong {
+  color: #445a62;
+  font-size: 11px;
+}
+
+.haki-activity-row small {
+  margin-top: 5px;
+  color: #899498;
+  font-size: 9px;
+}
+
+.haki-lane-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #edf0f0;
+  color: #64777d;
+  font-size: 10px;
+  text-transform: capitalize;
+}
+
+.haki-auth-page {
+  min-height: 100vh;
+  background: #f3f6f6;
+}
+
+.haki-auth-top {
+  display: flex;
+  height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(5vw, 22px);
+  border-bottom: 1px solid #e2e9e9;
+  background: #fff;
+}
+
+.haki-auth-top .haki-brand strong {
+  color: #1b3d48;
+}
+
+.haki-auth-top .haki-brand small {
+  color: #7d8f94;
+}
+
+.haki-auth-grid {
+  display: grid;
+  max-width: 1080px;
+  min-height: calc(100vh - 73px);
+  grid-template-columns: 1fr 400px;
+  align-items: center;
+  gap: 65px;
+  margin: 0 auto;
+  padding: 45px 24px;
+}
+
+.haki-auth-intro h1 {
+  max-width: 530px;
+  margin: 18px 0;
+  color: #1e3c47;
+  font-size: clamp(34px, 5vw, 51px);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.haki-auth-intro > p {
+  max-width: 450px;
+  color: #6c7f85;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.haki-auth-points {
+  display: grid;
+  gap: 11px;
+  margin-top: 30px;
+  color: #3d6c68;
+  font-size: 12px;
+}
+
+.haki-auth-card {
+  padding: 27px;
+  border: 1px solid #e0e8e8;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 15px 45px #2944510b;
+}
+
+.haki-auth-tabs {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #e8eeee;
+}
+
+.haki-auth-tabs button {
+  padding: 0 0 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #859398;
+  font-size: 10px;
+}
+
+.haki-auth-tabs button.active {
+  border-color: #218379;
+  color: #247a72;
+  font-weight: 750;
+}
+
+.haki-auth-card h2 {
+  margin: 0;
+  color: #2b434d;
+  font-size: 20px;
+}
+
+.haki-auth-card > .haki-muted {
+  margin: 7px 0 20px;
+}
+
+.haki-auth-form {
+  display: grid;
+  gap: 13px;
+}
+
+.haki-auth-form label {
+  display: grid;
+  gap: 6px;
+  color: #52676e;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.haki-auth-form input {
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid #dce5e5;
+  border-radius: 6px;
+  outline-color: #6ba9a0;
+  color: #344b55;
+  font-size: 12px;
+}
+
+.haki-auth-error {
+  margin: 0;
+  color: #a34a4a;
+  font-size: 10px;
+}
+
+.haki-auth-foot {
+  margin: 17px 0 0;
+  color: #8a9698;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1100px) {
+  .haki-workspace-content {
+    grid-template-columns: minmax(0, 1fr) 250px;
+  }
+
+  .haki-case-layout {
+    grid-template-columns: 250px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 850px) {
+  .haki-app-shell {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+
+  .haki-sidebar {
+    align-items: center;
+    padding: 15px 7px;
+  }
+
+  .haki-brand {
+    justify-content: center;
+  }
+
+  .haki-brand > div:last-child,
+  .haki-nav-label,
+  .haki-nav-item:not(.active) small,
+  .haki-nav-item {
+    font-size: 0;
+  }
+
+  .haki-nav-item {
+    justify-content: center;
+    padding: 11px 5px;
+  }
+
+  .haki-nav-item > span {
+    font-size: 16px;
+  }
+
+  .haki-nav-item small {
+    display: none;
+  }
+
+  .haki-sidebar-foot {
+    flex-direction: column;
+    border: 0;
+  }
+
+  .haki-user-label {
+    display: none;
+  }
+
+  .haki-case-layout {
+    grid-template-columns: 225px minmax(0, 1fr);
+  }
+
+  .haki-workspace-content {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: auto;
+  }
+
+  .haki-assistant-rail {
+    display: none;
+  }
+
+  .haki-assistant-rail-title {
+    max-width: 100%;
+  }
+
+  .haki-case-content {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 620px) {
+  .haki-app-shell {
+    display: block;
+    padding-bottom: 57px;
+  }
+
+  .haki-sidebar {
+    position: fixed;
+    z-index: 20;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: block;
+    min-height: 0;
+    height: 56px;
+    padding: 4px 5px;
+    border-top: 1px solid #32515c;
+  }
+
+  .haki-sidebar .haki-brand,
+  .haki-sidebar .haki-nav-label,
+  .haki-sidebar .haki-sidebar-foot {
+    display: none;
+  }
+
+  .haki-nav {
+    display: flex;
+    height: 100%;
+    justify-content: space-around;
+  }
+
+  .haki-nav-item {
+    display: grid;
+    width: auto;
+    min-width: 38px;
+    justify-items: center;
+    align-content: center;
+    gap: 1px;
+    padding: 3px 4px;
+    font-size: 8px;
+  }
+
+  .haki-nav-item > span {
+    font-size: 15px;
+  }
+
+  .haki-nav-item::after {
+    content: attr(data-nav-label);
+  }
+
+  .haki-topbar {
+    min-height: 48px;
+    padding: 0 13px;
+    font-size: 10px;
+  }
+
+  .haki-role-chip {
+    display: none;
+  }
+
+  .haki-case-layout {
+    display: flex;
+    height: auto;
+    min-height: calc(100vh - 105px);
+    flex-direction: column;
+  }
+
+  .haki-case-list {
+    max-height: 290px;
+    flex: 0 0 auto;
+    border-right: 0;
+    border-bottom: 1px solid #e2e8e9;
+  }
+
+  .haki-list-heading {
+    padding: 12px 14px 8px;
+  }
+
+  .haki-case-cards {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 9px 8px;
+  }
+
+  .haki-case-card {
+    min-width: 205px;
+    max-width: 230px;
+  }
+
+  .haki-workspace {
+    min-height: 500px;
+  }
+
+  .haki-workspace-heading {
+    align-items: flex-start;
+    padding: 13px;
+  }
+
+  .haki-workspace-heading h2 {
+    font-size: 15px;
+  }
+
+  .haki-case-actions {
+    display: grid;
+  }
+
+  .haki-case-actions .haki-secondary-button {
+    display: none;
+  }
+
+  .haki-tabbar {
+    gap: 14px;
+    overflow-x: auto;
+    padding: 0 13px;
+  }
+
+  .haki-tabbar button {
+    flex: 0 0 auto;
+    font-size: 10px;
+  }
+
+  .haki-case-content {
+    padding: 11px;
+  }
+
+  .haki-assignment-form {
+    grid-template-columns: 1fr;
+  }
+
+  .haki-assignment-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .haki-end-assignment {
+    flex-basis: auto;
+  }
+
+  .haki-end-assignment .haki-input {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .haki-fact-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .haki-invitation-form {
+    grid-template-columns: 1fr;
+  }
+
+  .haki-invitation-link {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .haki-upload-form {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .haki-upload-form .haki-input,
+  .haki-upload-form input[type="file"] {
+    max-width: none;
+  }
+
+  .haki-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .haki-section-view {
+    padding: 23px 13px;
+  }
+
+  .haki-auth-grid {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 23px;
+    padding: 27px 15px;
+  }
+
+  .haki-auth-intro h1 {
+    font-size: 32px;
+  }
+
+  .haki-auth-intro > p {
+    font-size: 12px;
+  }
+
+  .haki-auth-points {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    margin-top: 16px;
+    font-size: 10px;
+  }
+
+  .haki-auth-card {
+    padding: 19px;
+  }
+}
